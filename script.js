@@ -21,6 +21,13 @@ function playGame() {
   let humanScore = 0;
   let computerScore = 0;
 
+  const buttons = document.querySelectorAll('.choice');
+  buttons.forEach((button) => {
+    button.addEventListener('click', (event) => {
+      playRound(event.target.textContent, getComputerChoice);
+    });
+  });
+
   function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
 
@@ -41,19 +48,19 @@ function playGame() {
     }
   }
 
-  for (let i = 0; i < 5; i++) {
-    playRound(getHumanChoice(), getComputerChoice());
-  }
+  // for (let i = 0; i < 5; i++) {
+  //   playRound(getHumanChoice(), getComputerChoice());
+  // }
 
-  if (humanScore > computerScore) {
-    console.log(`You Are The WINNER! ${humanScore} - ${computerScore}`);
-  }
-  else if (computerScore > humanScore) {
-    console.log(`You LOSE! ${computerScore} - ${humanScore}`);
-  }
-  else {
-    console.log(`We Have A TIE! ${humanScore} - ${computerScore}`);
-  }
+  // if (humanScore > computerScore) {
+  //   console.log(`You Are The WINNER! ${humanScore} - ${computerScore}`);
+  // }
+  // else if (computerScore > humanScore) {
+  //   console.log(`You LOSE! ${computerScore} - ${humanScore}`);
+  // }
+  // else {
+  //   console.log(`We Have A TIE! ${humanScore} - ${computerScore}`);
+  // }
 }
 
 playGame();
