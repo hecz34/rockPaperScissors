@@ -10,57 +10,65 @@ function getComputerChoice() {
   }
 }
 
-function getHumanChoice() {
-  let userInput = prompt(
-    'Enter your choice:'
-  );
-  return userInput;
-}
-
 function playGame() {
   let humanScore = 0;
-  let computerScore = 0;
+  let computerScore = 0; 
+
+  const btnContainer = document.querySelector('#btn-container');
+  const btnChoices = document.querySelector('#btn-choices');
+  const score = document.querySelector('#score');
+  score.textContent = `Player ${humanScore} - ${computerScore} Computer`;
+  const result = document.querySelector('#result');
+
+  const playAgainBtn = document.createElement('button');
+  playAgainBtn.textContent = 'Play Again';
+  playAgainBtn.addEventListener('click', () => {
+    playAgainBtn.remove();
+    btnContainer.append(btnChoices);
+    humanScore = 0;
+    computerScore = 0;
+    score.textContent = `Player ${humanScore} - ${computerScore} Computer`;
+    result.textContent = '';
+  })
 
   const buttons = document.querySelectorAll('.choice');
   buttons.forEach((button) => {
     button.addEventListener('click', (event) => {
-      playRound(event.target.textContent, getComputerChoice);
+      playRound(event.target.textContent, getComputerChoice());
     });
   });
 
   function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
+    // let result = document.querySelector('#result');
 
     if (humanChoice === computerChoice) {
-      console.log('Tie Nobody Wins');
+      result.textContent = 'Tie Nobody Wins';
     }
     else if (
       humanChoice === 'rock' && computerChoice === 'scissors' ||
       humanChoice === 'scissors' && computerChoice === 'paper' ||
       humanChoice === 'paper' && computerChoice === 'rock'
     ) {
-      console.log(`You Win! ${humanChoice} beats ${computerChoice}`);
+      result.textContent = `You Win! ${humanChoice} beats ${computerChoice}`;
       humanScore += 1;
     }
     else {
-      console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+      result.textContent = `You lose! ${computerChoice} beats ${humanChoice}`;
       computerScore += 1;
     }
+    score.textContent = `Player ${humanScore} - ${computerScore} Computer`;
+
+    if (humanScore === 5 || computerScore === 5) announceWinner();
   }
 
-  // for (let i = 0; i < 5; i++) {
-  //   playRound(getHumanChoice(), getComputerChoice());
-  // }
+  function announceWinner() {
+    btnChoices.remove();
+    btnContainer.append(playAgainBtn);
+    // Create eventListener for play again button.
 
-  // if (humanScore > computerScore) {
-  //   console.log(`You Are The WINNER! ${humanScore} - ${computerScore}`);
-  // }
-  // else if (computerScore > humanScore) {
-  //   console.log(`You LOSE! ${computerScore} - ${humanScore}`);
-  // }
-  // else {
-  //   console.log(`We Have A TIE! ${humanScore} - ${computerScore}`);
-  // }
+    humanScore === 5 ? result.textContent = '🎊 YOU ARE THE WINNER 🎊': result.textContent = 'GAME OVER YOU LOOSE';
+  }
 }
 
 playGame();
