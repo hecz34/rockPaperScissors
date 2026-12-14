@@ -1,5 +1,3 @@
-// Created updateScore() changed event.target to event.currentTarget when calling playRound()
-
 function getComputerChoice() {
   let random = Math.floor(Math.random() * 3) + 1;
   switch (random) {
